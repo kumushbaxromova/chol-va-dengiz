@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>So'rovnoma - Chol va Dengiz</title>
+<link rel="stylesheet" href="https://cloudflare.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="index1.html"><i class="fas fa-anchor"></i> Kirish</a>
+  <a href="index2.html"><i class="fas fa-book-open"></i> Asar haqida</a>
+  <a href="index3.html" class="active"><i class="fas fa-question-circle"></i> So'rovnoma</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h2><i class="fas fa-clipboard-check"></i> 10 talik so'rovnoma</h2>
+    <div id="quiz"></div>
+    <button class="btn" onclick="check()">Natijani tekshirish <i class="fas fa-check"></i></button>
+    <h2 id="res" style="margin-top:15px;color:#fef08a"></h2>
+  </div>
+</div>
+
+<script>
+const data=[
+  ["Asar muallifi kim?","E.Xeminguey","J.London",0],
+  ["Cholning ismi nima?","Manolin","Santyago",1],
+  ["Chol necha kun baliq tutolmagan?","84 kun","40 kun",0],
+  ["Tutgan ulkan baliq turi?","Akula","Marlin",1],
+  ["Cholning yosh shogirdi kim?","Manolin","Pedro",0],
+  ["Voqealar qayerda bo'lib o'tadi?","Kuba (Golfstrim)","Ispaniya",0],
+  ["Chol qaysi beysbolchini yaxshi ko'rardi?","Jo Di Majio","Beyb Rut",0],
+  ["Marlinga qaysi yirtqichlar hujum qiladi?","Kitlar","Akulalar",1],
+  ["Asar nechanchi yilda yozilgan?","1952","1960",0],
+  ["Santyago tushida ko'pincha nimani ko'radi?","Arslonlarni","Qayiqni",0]
+];
+const qDiv=document.getElementById('quiz');
+data.forEach((q,i)=>{
+  qDiv.innerHTML+=`<div class="q-item"><p><b>${i+1}. ${q[0]}</b></p>
+  <label><input type="radio" name="q${i}" value="0"> ${q[1]}</label>
+  <label><input type="radio" name="q${i}" value="1"> ${q[2]}</label></div>`;
+});
+function check(){
+  let s=0;
+  data.forEach((q,i)=>{
+    let a=document.querySelector(`input[name="q${i}"]:checked`);
+    if(a && a.value==q[3]) s++;
+  });
+  document.getElementById('res').innerText=`Ajoyib! 10 tadan ${s} ta to'g'ri topdingiz!`;
+}
+</script>
+</body>
+</html>
